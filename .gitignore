@@ -4,4 +4,4 @@
 *.pkg.tar.*
 __pycache__/
 *.pyc
-target/
+/engine/bootstrap-rust/target/
