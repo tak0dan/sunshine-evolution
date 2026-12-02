@@ -87,6 +87,35 @@ class CompatibilityTests(unittest.TestCase):
         self.assertFalse(report.supported)
         self.assertTrue(any("lacks corroborating ID_LIKE=arch" in b for b in report.blockers))
 
+    def test_unknown_arch_derivative_is_qualified_by_observed_lineage(self):
+        """New and historical derivative names use observed capabilities, not a name allowlist."""
+        state = _arch(distribution="examplearch")
+        state.observe(_obs("system.os-release", "os-release-parsed", "high", "configured"))
+        state.observations["system.os-release"].evidence.append("ID_LIKE=arch")
+        report = classify_source(state)
+        self.assertTrue(report.supported)
+        self.assertEqual(report.profile, "arch-customized")
+        self.assertEqual(report.support_level, "conditional")
+        self.assertIn("os-release ID_LIKE includes arch", report.evidence)
+
+    def test_manjarolike_arch_derivative_requires_system_capability_checks(self):
+        """2015-to-current source coverage includes derivative IDs outside our allowlist."""
+        state = _arch(distribution="manjaro")
+        state.observe(_obs("system.os-release", "os-release-parsed", "high", "configured"))
+        state.observations["system.os-release"].evidence.append("ID_LIKE=arch")
+        report = classify_source(state)
+        self.assertTrue(report.supported)
+        self.assertEqual(report.support_level, "conditional")
+        self.assertTrue(any("repository" in warning for warning in report.warnings))
+
+    def test_steamos_arch_lineage_is_blocked_from_direct_conversion(self):
+        state = _arch(distribution="steamos")
+        state.observe(_obs("system.os-release", "os-release-parsed", "high", "configured"))
+        state.observations["system.os-release"].evidence.append("ID_LIKE=arch")
+        report = classify_source(state)
+        self.assertFalse(report.supported)
+        self.assertTrue(any("image-managed system root" in blocker for blocker in report.blockers))
+
     def test_garuda_with_arch_lineage_is_conditional(self):
         """T-GARUDA-COMP-001: Garuda lineage requires observed os-release evidence."""
         state = _arch(distribution="garuda")
