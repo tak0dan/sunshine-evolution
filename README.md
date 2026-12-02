@@ -27,4 +27,4 @@ Tests (offline, fixtures): `tests/run.sh`. They do not convert a real machine.
 
 ## Licence
 
-Code: GPL-3.0-or-later, see [LICENSE](LICENSE).
+Code: GPL-3.0-only, see [LICENSE](LICENSE).
