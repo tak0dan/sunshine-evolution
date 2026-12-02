@@ -13,10 +13,18 @@ sunshine-evolve --apply --trust-index INDEX.json --trust-policy POLICY.json --tr
 sunshine-evolve --verify | --repair | --history | --health | --rescue
 ```
 
+New in 1.1.0: `sunshine-state`, signed target-state updates with a journal, rollback and resume ([state/README.md](state/README.md),
+including what is not built; no production release channel for it is published). Tag `v1.1.1` (branch `development`) additionally
+judges unknown Arch derivatives by their observed lineage and blocks SteamOS.
+
 New in 1.0:
 * `--unverified` for the read-only modes (the default stays fail-closed; `--apply` and `--repair` always need verified trust);
 * a system with no desktop gets the base only (`desktop = "none"`), instead of stopping to ask (design section 15);
 * after a successful real apply, Core records `system.toml` and `capabilities.toml` from validation of the machine, not from the plan.
 
 The Stage A Rust bootstrap (`engine/bootstrap-rust`) is packaged by `sunshine-update` in the SunshineOS repository.
-Tests (offline, fixtures): `tests/run.sh`.
+Tests (offline, fixtures): `tests/run.sh`. They do not convert a real machine.
+
+## Licence
+
+Code: GPL-3.0-or-later, see [LICENSE](LICENSE).
