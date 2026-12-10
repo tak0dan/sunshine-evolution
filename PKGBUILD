@@ -1,6 +1,6 @@
 # Maintainer: tak0dan
 pkgname=sunshine-evolution
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="Sunshine Evolution Engine: target-state migration of Arch-based systems to the current Sunshine OS"
 arch=('any')
