@@ -44,8 +44,7 @@ the highest serial instead.
 
 ## Trust and key rotation
 Without its own `trust.json`, the root of trust is the `sunshine-keyring` package: the fingerprints in `/usr/share/repo-keys/sunshine.pins` and
-`/etc/repo-keys/sunshine.pins`, with the public keys in `/usr/share/pacman/keyrings/sunshine-*.gpg`. The release channels `repo-2026` and `tools-2026` use the
-same key, so a pacman database and a target state are judged by one list.
+`/etc/repo-keys/sunshine.pins`, with the public keys in `/usr/share/pacman/keyrings/sunshine-*.gpg`. The new repository channel `repo-2026c` uses the 2026-C key; `tools-2026` remains on its existing key. This package keeps all three accepted repository fingerprints in the same trust list.
 `/usr/share/sunshine-state/trust.json` (`{"channel": "stable", "accepted": ["FINGERPRINT"]}`) and `*.asc` next to it seed the trust.
 Rotate in three releases: (1) signed by the old key, `accepted` = old+new, `keys.files` ships the new public key; (2) signed by the new key
 (signing with both is fine); (3) `accepted` = new, `revoked` = old. The serial floor and revocations survive a rollback.
